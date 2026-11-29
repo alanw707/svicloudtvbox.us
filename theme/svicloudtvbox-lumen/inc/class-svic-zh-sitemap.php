@@ -287,3 +287,24 @@ if (!class_exists('SVIC_ZH_Sitemap_Provider') && class_exists('WP_Sitemaps_Provi
         }
     }, 1);
 }
+
+// Advertise the localized sitemap so /zh/ and /zh-cn/ URLs are discoverable
+// without relying on hreflang or internal links alone.
+add_filter('robots_txt', function ($output, $public) {
+    $line = 'Sitemap: ' . esc_url_raw(home_url('/zh-sitemap.xml'));
+    if (strpos((string) $output, $line) === false) {
+        $output = rtrim((string) $output) . "\n" . $line . "\n";
+    }
+
+    return $output;
+}, 35, 2);
+
+add_filter('rank_math/sitemap/index', function ($xml) {
+    if (!is_string($xml) || strpos($xml, 'zh-sitemap.xml') !== false) {
+        return $xml;
+    }
+
+    $entry = '<sitemap><loc>' . esc_url(home_url('/zh-sitemap.xml')) . '</loc></sitemap>';
+
+    return str_replace('</sitemapindex>', $entry . '</sitemapindex>', $xml);
+});
