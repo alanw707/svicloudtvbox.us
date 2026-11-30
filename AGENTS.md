@@ -183,6 +183,14 @@ Before deploying, verify:
 - `page-compare.php` - Comparison page template
 
 ## Environment Variables
+
+**Site clock is UTC.** WordPress `timezone_string` is empty, so `date_created`
+equals `date_created_gmt` on every order, and anything parsed through
+`wp_timezone()` — coupon `date_expires`, `SVIC_PROMOTION_END`, schedule windows —
+is UTC. The owner works in Pacific. Convert to Pacific before telling him when
+something starts or ends, and never write "23:59:59 on the last day" thinking it
+means his evening: in UTC it closes at 3:59 PM PT.
+
 Set in `.env` for local development:
 ```
 WORDPRESS_IMAGE=wordpress:6.x
