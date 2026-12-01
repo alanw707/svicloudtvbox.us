@@ -4990,6 +4990,29 @@ function svic_support_form_recipient(): string
     return apply_filters('svic_support_form_recipient', 'support@svicloudtvbox.us');
 }
 
+/**
+ * Admin order notifications must not be sent from the store mailbox to itself.
+ *
+ * Titan's inbound filter classifies support@ -> support@ with a customer Reply-To
+ * as phishing and prefixes the subject with [SPAM] (DKIM fails because its own
+ * filter rewrites the message). Sending these alerts to a separate address
+ * removes the self-send pattern entirely.
+ */
+if (!function_exists('svic_order_admin_notification_recipient')) {
+    function svic_order_admin_notification_recipient($recipient, $order = null)
+    {
+        $target = defined('SVIC_ORDER_NOTIFICATION_EMAIL')
+            ? (string) SVIC_ORDER_NOTIFICATION_EMAIL
+            : 'alanw707@gmail.com';
+
+        return $target !== '' ? $target : $recipient;
+    }
+}
+
+add_filter('woocommerce_email_recipient_new_order', 'svic_order_admin_notification_recipient', 10, 2);
+add_filter('woocommerce_email_recipient_cancelled_order', 'svic_order_admin_notification_recipient', 10, 2);
+add_filter('woocommerce_email_recipient_failed_order', 'svic_order_admin_notification_recipient', 10, 2);
+
 function svic_handle_support_form(): void
 {
     $locale      = isset($_POST['svic_locale']) ? sanitize_text_field(wp_unslash($_POST['svic_locale'])) : '';
