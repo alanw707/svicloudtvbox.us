@@ -4991,27 +4991,49 @@ function svic_support_form_recipient(): string
 }
 
 /**
- * Admin order notifications must not be sent from the store mailbox to itself.
+ * Admin order notifications are delivered to the store mailbox (support@), so
+ * they must not carry the customer's address as Reply-To.
  *
- * Titan's inbound filter classifies support@ -> support@ with a customer Reply-To
- * as phishing and prefixes the subject with [SPAM] (DKIM fails because its own
- * filter rewrites the message). Sending these alerts to a separate address
- * removes the self-send pattern entirely.
+ * Titan's inbound filter sees "support@ -> support@ with an external Reply-To"
+ * as phishing and prefixes the subject with [SPAM]. Keeping Reply-To on the
+ * store address removes that pattern while leaving delivery where it was.
  */
-if (!function_exists('svic_order_admin_notification_recipient')) {
-    function svic_order_admin_notification_recipient($recipient, $order = null)
+if (!function_exists('svic_admin_order_email_headers')) {
+    function svic_admin_order_email_headers($headers, $email_id = '', $order = null, $email = null)
     {
-        $target = defined('SVIC_ORDER_NOTIFICATION_EMAIL')
-            ? (string) SVIC_ORDER_NOTIFICATION_EMAIL
-            : 'alanw707@gmail.com';
+        $admin_emails = ['new_order', 'cancelled_order', 'failed_order'];
+        if (!in_array((string) $email_id, $admin_emails, true)) {
+            return $headers;
+        }
 
-        return $target !== '' ? $target : $recipient;
+        $store_reply = 'SVICLOUD TV Box <support@svicloudtvbox.us>';
+
+        if (is_array($headers)) {
+            foreach (array_keys($headers) as $key) {
+                if (stripos((string) $key, 'reply-to') === 0) {
+                    unset($headers[$key]);
+                }
+            }
+            $headers['Reply-To'] = $store_reply;
+
+            return $headers;
+        }
+
+        if (is_string($headers) && $headers !== '') {
+            $lines = preg_split('/\r?\n/', $headers) ?: [];
+            $lines = array_filter($lines, static function ($line) {
+                return stripos(trim((string) $line), 'reply-to:') !== 0;
+            });
+            $lines[] = 'Reply-To: ' . $store_reply;
+
+            return implode("\r\n", $lines);
+        }
+
+        return 'Reply-To: ' . $store_reply;
     }
 }
 
-add_filter('woocommerce_email_recipient_new_order', 'svic_order_admin_notification_recipient', 10, 2);
-add_filter('woocommerce_email_recipient_cancelled_order', 'svic_order_admin_notification_recipient', 10, 2);
-add_filter('woocommerce_email_recipient_failed_order', 'svic_order_admin_notification_recipient', 10, 2);
+add_filter('woocommerce_email_headers', 'svic_admin_order_email_headers', 10, 4);
 
 function svic_handle_support_form(): void
 {
