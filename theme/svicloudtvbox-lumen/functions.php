@@ -5035,15 +5035,27 @@ function svic_handle_support_form(): void
     }
 
     // Fallback: the sender may not know the number but is writing from the
-    // address used at checkout.
+    // address used at checkout. Compare the address explicitly rather than
+    // trusting the query filter — if the filter were ignored the check would
+    // otherwise pass for anyone.
     if (!$has_order && function_exists('wc_get_orders')) {
-        $by_email = wc_get_orders([
+        $candidates = wc_get_orders([
             'billing_email' => $email,
-            'limit'         => 1,
-            'return'        => 'ids',
+            'limit'         => 5,
+            'return'        => 'objects',
         ]);
-        if (is_array($by_email) && $by_email !== []) {
-            $has_order = true;
+        if (is_array($candidates)) {
+            foreach ($candidates as $candidate) {
+                if (!$candidate instanceof WC_Order) {
+                    continue;
+                }
+                $billing = trim((string) $candidate->get_billing_email());
+                if ($billing !== '' && strcasecmp($billing, trim($email)) === 0) {
+                    $has_order = true;
+                    $order     = (string) $candidate->get_order_number();
+                    break;
+                }
+            }
         }
     }
 
