@@ -184,12 +184,13 @@ Before deploying, verify:
 
 ## Environment Variables
 
-**Site clock is UTC.** WordPress `timezone_string` is empty, so `date_created`
-equals `date_created_gmt` on every order, and anything parsed through
-`wp_timezone()` — coupon `date_expires`, `SVIC_PROMOTION_END`, schedule windows —
-is UTC. The owner works in Pacific. Convert to Pacific before telling him when
-something starts or ends, and never write "23:59:59 on the last day" thinking it
-means his evening: in UTC it closes at 3:59 PM PT.
+**Site clock is UTC, but the promo window is Pacific.** WordPress
+`timezone_string` is empty, so `date_created` equals `date_created_gmt` on every
+order and coupon `date_expires` is UTC. `SVIC_PROMOTION_*` is the exception: it is
+parsed in `SVIC_PROMOTION_TIMEZONE`, which is hard-coded to
+`America/Los_Angeles`, so those constants must be written in Pacific time.
+Putting a UTC value there runs the promo bar until the following afternoon. Convert
+to Pacific before telling the owner when anything starts or ends.
 
 Set in `.env` for local development:
 ```
