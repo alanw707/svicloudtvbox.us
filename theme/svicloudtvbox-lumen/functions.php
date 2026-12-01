@@ -5017,15 +5017,17 @@ function svic_handle_support_form(): void
     // A support request must reference an order placed with this store. Devices
     // bought from other SVICLOUD-branded sellers cannot be looked up here, so the
     // form tells the sender instead of filing an unverifiable ticket.
-    $order_digits = preg_replace('/\D+/', '', $order);
-    if ($order === '' || $order_digits === '') {
+    $order_trimmed = ltrim(trim($order), '#');
+    if (!preg_match('/^\d{1,8}$/', $order_trimmed)) {
+        // Reject prefixed numbers such as "STVC-1819": stripping the letters would
+        // turn another seller's number into a collision with one of ours.
         wp_safe_redirect(add_query_arg('support_status', 'order_error', $redirect));
         exit;
     }
 
     $has_order = false;
     if (function_exists('wc_get_order') && class_exists('WC_Order')) {
-        $maybe_order = wc_get_order((int) $order_digits);
+        $maybe_order = wc_get_order((int) $order_trimmed);
         if ($maybe_order instanceof WC_Order) {
             $has_order = true;
             $order     = (string) $maybe_order->get_order_number();
