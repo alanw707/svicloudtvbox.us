@@ -30,10 +30,11 @@ if (!defined('SVIC_PROMOTION_START')) {
 }
 
 if (!defined('SVIC_PROMOTION_END')) {
-    // Site timezone is UTC, so this is 2026-11-30 23:59:59 Pacific — the same
-    // instant the BLACKNOV coupon expires. Do not shorten it to 23:59:59 UTC,
-    // which would hide the promo bar eight hours before the code stops working.
-    define('SVIC_PROMOTION_END', '2026-12-01 07:59:59');
+    // Parsed in SVIC_PROMOTION_TIMEZONE (America/Los_Angeles), so this is
+    // 2026-11-30 23:59:59 Pacific — the same instant the BLACKNOV coupon expires.
+    // Do not convert it to UTC here: the window is read in Pacific, so a UTC
+    // timestamp would run the bar until the following afternoon.
+    define('SVIC_PROMOTION_END', '2026-11-30 23:59:59');
 }
 
 if (!defined('SVIC_PROMOTION_TIMEZONE')) {
