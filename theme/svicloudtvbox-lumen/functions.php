@@ -567,6 +567,7 @@ require_once get_template_directory() . '/inc/15p-promo-page.php';
 require_once get_template_directory() . '/inc/agent-sitemap.php';
 require_once get_template_directory() . '/inc/policy-contact-routes.php';
 require_once get_template_directory() . '/inc/class-svic-recent-shipments.php';
+require_once get_template_directory() . '/inc/class-svic-order-serials.php';
 require_once get_template_directory() . '/inc/class-svic-tracking-notifier.php';
 require_once get_template_directory() . '/inc/class-svic-15p-preorder-notifier.php';
 require_once get_template_directory() . '/inc/class-svic-zh-sitemap.php';
@@ -5010,6 +5011,42 @@ function svic_handle_support_form(): void
 
     if ($name === '' || $email === '' || $message === '' || !is_email($email)) {
         wp_safe_redirect(add_query_arg('support_status', 'error', $redirect));
+        exit;
+    }
+
+    // A support request must reference an order placed with this store. Devices
+    // bought from other SVICLOUD-branded sellers cannot be looked up here, so the
+    // form tells the sender instead of filing an unverifiable ticket.
+    $order_digits = preg_replace('/\D+/', '', $order);
+    if ($order === '' || $order_digits === '') {
+        wp_safe_redirect(add_query_arg('support_status', 'order_error', $redirect));
+        exit;
+    }
+
+    $has_order = false;
+    if (function_exists('wc_get_order') && class_exists('WC_Order')) {
+        $maybe_order = wc_get_order((int) $order_digits);
+        if ($maybe_order instanceof WC_Order) {
+            $has_order = true;
+            $order     = (string) $maybe_order->get_order_number();
+        }
+    }
+
+    // Fallback: the sender may not know the number but is writing from the
+    // address used at checkout.
+    if (!$has_order && function_exists('wc_get_orders')) {
+        $by_email = wc_get_orders([
+            'billing_email' => $email,
+            'limit'         => 1,
+            'return'        => 'ids',
+        ]);
+        if (is_array($by_email) && $by_email !== []) {
+            $has_order = true;
+        }
+    }
+
+    if (!$has_order) {
+        wp_safe_redirect(add_query_arg('support_status', 'order_error', $redirect));
         exit;
     }
 
