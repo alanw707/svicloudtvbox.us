@@ -748,8 +748,8 @@ return [
                     'placeholder' => '+1 (520) 641-7021',
                 ],
                 'order' => [
-                    'label'       => 'Order number',
-                    'placeholder' => 'e.g. WC-1234',
+                    'label'       => 'Order number *',
+                    'placeholder' => 'e.g. 1532 — see your confirmation email',
                 ],
                 'device' => [
                     'label'       => 'Device',
@@ -783,6 +783,7 @@ return [
             'body'  => 'Thanks! A concierge specialist will reply from support@svicloudtvbox.us within one business day. If you do not see our email, remember to check your spam or promotions folder.',
         ],
         'error'   => 'We could not send your message. Please try again or email support@svicloudtvbox.us.',
+        'order_error' => 'We could not find that order number. Our order numbers are four digits, like 1532 — please check your confirmation email. If you bought the device from another store, contact that seller: we can only look up orders placed with us.',
         'help' => [
             'contact' => [
                 'title' => 'Need live concierge?',

@@ -68,6 +68,10 @@ get_header();
       <div class="support-status support-status--error">
         <p class="support-status__body"><?php echo svic_translate_html('support.error'); ?></p>
       </div>
+    <?php elseif ($status === 'order_error') : ?>
+      <div class="support-status support-status--error">
+        <p class="support-status__body"><?php echo svic_translate_html('support.order_error'); ?></p>
+      </div>
     <?php endif; ?>
 
     <div class="support-grid">
@@ -96,7 +100,7 @@ get_header();
 
           <div class="support-form__row">
             <label for="support-order"><?php echo svic_translate_html('support.form.fields.order.label'); ?></label>
-            <input type="text" id="support-order" name="support_order" placeholder="<?php echo esc_attr(svic_translate('support.form.fields.order.placeholder')); ?>" />
+            <input type="text" id="support-order" name="support_order" required aria-required="true" inputmode="numeric" placeholder="<?php echo esc_attr(svic_translate('support.form.fields.order.placeholder')); ?>" />
           </div>
 
           <div class="support-form__row">

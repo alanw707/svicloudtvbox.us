@@ -305,8 +305,8 @@ return [
                     'placeholder' => '+1 (520) 641-7021',
                 ],
                 'order' => [
-                    'label'       => '訂單編號',
-                    'placeholder' => '例如 WC-1234',
+                    'label'       => '訂單編號 *',
+                    'placeholder' => '例如 1532，請見訂購確認信',
                 ],
                 'device' => [
                     'label'       => '使用的機型',
@@ -340,6 +340,7 @@ return [
             'body'  => '感謝您！禮賓客服將於一個工作天內，從 support@svicloudtvbox.us 寄出回覆。如果沒有收到，請檢查垃圾郵件或促銷匣。',
         ],
         'error'   => '訊息寄送失敗，請稍後再試或直接來信 support@svicloudtvbox.us。',
+        'order_error' => '查不到此訂單編號。我們的訂單編號為四位數字（例如 1532），請確認訂購確認信。若您是在其他商店購買，請聯絡該賣家：我們只能查詢在我們商店成立的訂單。',
         'help' => [
             'contact' => [
                 'title' => '想立即與真人聯絡？',
