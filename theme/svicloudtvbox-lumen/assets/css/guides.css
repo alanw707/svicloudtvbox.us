@@ -293,6 +293,11 @@
 .guides-troubleshooting__steps li + li{margin-top:0.75rem}
 .guides-troubleshooting .guides-answer-hub__quick{max-width:72ch}
 .guides-troubleshooting .guides-answer-hub__links a{min-height:44px;overflow-wrap:anywhere}
+.guides-shop__card{display:flex;flex-direction:column;gap:0.65rem;align-items:flex-start}
+.guides-shop__image{width:100%;height:auto;max-height:180px;object-fit:contain;border-radius:12px;background:#fff}
+.guides-shop__card .lumen-feature-card__title{margin:0}
+.guides-shop__card .lumen-feature-card__copy{margin:0}
+.guides-shop__card .lumen-pill{margin-top:auto;min-height:44px}
 .fifteenp-promo{background:linear-gradient(180deg,#041026 0%,#07172f 34%,#eef5fb 34%,#f5f8fc 100%);color:var(--surface-text);overflow-x:hidden}
 .svic-15p-promo-page #svic-google-customer-reviews-badge{display:none !important}
 .fifteenp-hero{position:relative;padding:clamp(3.2rem,7vw,5.5rem) 0 clamp(2.4rem,5vw,4rem);color:#f8fbff;background:linear-gradient(115deg,rgba(9,55,78,0.52),transparent 38%),linear-gradient(250deg,rgba(31,86,146,0.38),transparent 44%),linear-gradient(145deg,rgba(5,19,43,0.98),rgba(3,9,24,0.96))}

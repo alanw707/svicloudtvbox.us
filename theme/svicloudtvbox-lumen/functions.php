@@ -5412,6 +5412,23 @@ add_filter('robots_txt', function ($output, $public) {
         $output = rtrim((string) $output) . "\n" . $line . "\n";
     }
 
+    // The edge provider prepends a content-signals block that disallows several
+    // AI crawlers. Search and answer engines merge groups for the same agent and
+    // an Allow wins a tie, so an explicit Allow re-opens the agents that already
+    // send us converting traffic. Other agents are left as the provider set them.
+    $ai_agents = ['GPTBot', 'ClaudeBot', 'PerplexityBot'];
+    $ai_allow  = [];
+    foreach ($ai_agents as $agent) {
+        $pattern = '/User-agent:\s*' . preg_quote($agent, '/') . '\s*\R\s*Disallow:\s*\/\s*$/mi';
+        if (preg_match($pattern, (string) $output) === 1) {
+            $ai_allow[] = "User-agent: {$agent}\nAllow: /";
+        }
+    }
+
+    if ($ai_allow !== []) {
+        $output = rtrim((string) $output) . "\n\n" . implode("\n\n", $ai_allow) . "\n";
+    }
+
     return $output;
 }, 10, 2);
 

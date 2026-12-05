@@ -126,6 +126,56 @@ $guides_hero_10p_image = function_exists('svic_get_product_image_meta')
 
 
 
+  <section class="guides-section guides-shop" id="guides-shop">
+    <div class="guides-container">
+      <header class="guides-section__header">
+        <span class="guides-badge"><?php echo svic_translate_html('guides.shop.badge'); ?></span>
+        <h2 class="guides-section__title"><?php echo svic_translate_html('guides.shop.title'); ?></h2>
+        <p class="guides-section__lead"><?php echo svic_translate_html('guides.shop.copy'); ?></p>
+      </header>
+      <div class="guides-grid guides-grid--highlights">
+        <?php
+        $shop_slugs = ['svicloud-15p', 'svicloud-10p-plus', 'svicloud-10s'];
+        foreach ($shop_slugs as $shop_slug) :
+            $shop_product = class_exists('WooCommerce') && function_exists('svic_get_product_by_slug')
+                ? svic_get_product_by_slug($shop_slug)
+                : null;
+            if (!$shop_product) {
+                continue;
+            }
+
+            $shop_link = get_permalink($shop_product->get_id());
+            if (function_exists('svic_url_with_lang')) {
+                $shop_link = svic_url_with_lang($shop_link);
+            }
+
+            $shop_image = function_exists('svic_get_product_image_meta')
+                ? svic_get_product_image_meta($shop_product, 0, 'medium')
+                : [];
+        ?>
+          <article class="lumen-feature-card guides-shop__card">
+            <?php if (!empty($shop_image['url'])) : ?>
+              <img
+                class="guides-shop__image"
+                src="<?php echo esc_url($shop_image['url']); ?>"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="<?php echo esc_attr((string) ($shop_image['width'] ?? 300)); ?>"
+                height="<?php echo esc_attr((string) ($shop_image['height'] ?? 300)); ?>"
+              />
+            <?php endif; ?>
+            <h3 class="lumen-feature-card__title"><?php echo esc_html($shop_product->get_name()); ?></h3>
+            <p class="lumen-feature-card__copy"><?php echo wp_kses_post($shop_product->get_price_html()); ?></p>
+            <a class="lumen-pill lumen-pill--primary" href="<?php echo esc_url($shop_link); ?>">
+              <?php echo svic_translate_html('guides.shop.cta'); ?>
+            </a>
+          </article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
   <section class="guides-support" id="guides-support">
     <div class="guides-support__inner">
       <span class="guides-badge guides-badge--on-dark"><?php echo svic_translate_html('guides.support.badge'); ?></span>
