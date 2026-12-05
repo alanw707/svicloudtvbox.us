@@ -420,3 +420,10 @@
 .guides-troubleshooting__steps li + li { margin-top: 0.75rem; }
 .guides-troubleshooting .guides-answer-hub__quick { max-width: 72ch; }
 .guides-troubleshooting .guides-answer-hub__links a { min-height: 44px; overflow-wrap: anywhere; }
+
+/* Guides hub: product cards so troubleshooting traffic has a purchase path. */
+.guides-shop__card { display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-start; }
+.guides-shop__image { width: 100%; height: auto; max-height: 180px; object-fit: contain; border-radius: 12px; background: #fff; }
+.guides-shop__card .lumen-feature-card__title { margin: 0; }
+.guides-shop__card .lumen-feature-card__copy { margin: 0; }
+.guides-shop__card .lumen-pill { margin-top: auto; min-height: 44px; }

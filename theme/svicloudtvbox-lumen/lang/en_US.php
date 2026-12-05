@@ -1927,6 +1927,12 @@ return [
     ],
 
     'guides' => [
+        'shop' => [
+            'badge' => 'Shop',
+            'title' => 'Need the hardware, not just the guide?',
+            'copy'  => 'Every SVICLOUD model ships from our U.S. warehouse with a one-year warranty and bilingual setup help.',
+            'cta'   => 'View product',
+        ],
         'hero' => [
             'badge'            => 'Setup & support hub',
             'title'            => 'SVICLOUD TV Box Guides',
