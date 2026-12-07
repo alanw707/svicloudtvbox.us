@@ -135,7 +135,7 @@ $guides_hero_10p_image = function_exists('svic_get_product_image_meta')
       </header>
       <div class="guides-grid guides-grid--highlights">
         <?php
-        $shop_slugs = ['svicloud-15p', 'svicloud-10p-plus', 'svicloud-10s'];
+        $shop_slugs = ['svicloud-15p', 'svicloud-10s'];
         foreach ($shop_slugs as $shop_slug) :
             $shop_product = class_exists('WooCommerce') && function_exists('svic_get_product_by_slug')
                 ? svic_get_product_by_slug($shop_slug)
