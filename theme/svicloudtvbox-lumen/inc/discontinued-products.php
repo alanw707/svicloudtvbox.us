@@ -194,4 +194,4 @@ add_filter('rank_math/json_ld', function ($data) {
     };
 
     return $rewrite($data);
-}, 60);
+}, 99); // after the theme injects its Product node at 90
