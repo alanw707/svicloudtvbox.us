@@ -556,6 +556,7 @@ require_once get_template_directory() . '/inc/class-svic-locale-resolver.php';
 require_once get_template_directory() . '/inc/guides-data.php';
 require_once get_template_directory() . '/inc/theme-maintenance.php';
 require_once get_template_directory() . '/inc/helpers-svic.php';
+require_once get_template_directory() . '/inc/discontinued-products.php';
 require_once get_template_directory() . '/inc/active-promotion.php';
 require_once get_template_directory() . '/inc/customer-coupons.php';
 require_once get_template_directory() . '/inc/ga4-commerce.php';

@@ -10,7 +10,7 @@ get_header();
 $setup_guide_url = svic_url_with_lang(home_url('/guides-setup/'));
 $compare_url     = svic_url_with_lang(home_url('/compare/'));
 $support_url     = svic_url_with_lang(home_url('/contact/'));
-$pdp_url         = svic_url_with_lang(home_url('/product/svicloud-10p-plus/'));
+$pdp_url         = svic_url_with_lang(home_url('/product/svicloud-15p/'));
 $faq_url         = svic_url_with_lang(home_url('/faq/'));
 
 $faq_sections = [

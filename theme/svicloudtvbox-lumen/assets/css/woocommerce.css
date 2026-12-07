@@ -477,6 +477,11 @@ to{opacity:1;transform:translateY(0)}
 @media(max-width:640px){.lumen-product .product-hero{padding:var(--space-xl) 20px}
 .lumen-product .product-thumb-img{width:48px;height:48px}
 }
+.svic-discontinued-notice{display:flex;flex-direction:column;gap:0.4rem;margin:0 0 1.25rem;padding:1rem 1.15rem;border:1px solid rgba(255,255,255,0.16);border-left:3px solid #e0a33a;border-radius:12px;background:rgba(224,163,58,0.08)}
+.svic-discontinued-notice__badge{align-self:flex-start;padding:0.15rem 0.55rem;border-radius:999px;background:#e0a33a;color:#1a1a1a;font-size:0.72rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase}
+.svic-discontinued-notice__title{font-size:1rem;line-height:1.35}
+.svic-discontinued-notice__copy{margin:0;font-size:0.9rem;opacity:0.85}
+.svic-discontinued-notice__cta{align-self:flex-start;margin-top:0.35rem;min-height:44px}
 .lumen-product .product-hero-placeholder{width:100%;min-height:clamp(280px,38vw,460px);display:grid;place-content:center;gap:var(--space-sm);text-align:center;border-radius:var(--radius-xl);background:radial-gradient(circle at 50% 35%,rgba(94,230,208,0.2),transparent 34%),linear-gradient(145deg,rgba(12,42,70,0.96),rgba(3,12,28,0.98));color:rgba(220,236,255,0.72)}
 .lumen-product .product-hero-placeholder strong{font-size:clamp(5rem,13vw,9rem);line-height:0.8;letter-spacing:-0.1em;color:transparent;-webkit-text-stroke:1px rgba(94,230,208,0.55)}
 .lumen-product .product-hero-placeholder span{font-size:var(--lumen-font-size-label);font-weight:750;letter-spacing:0.14em;text-transform:uppercase}
