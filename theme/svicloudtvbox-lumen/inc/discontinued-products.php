@@ -157,35 +157,41 @@ add_filter('rank_math/json_ld', function ($data) {
         return $data;
     }
 
-    foreach ($data['@graph'] as $index => $node) {
-        if (!is_array($node) || ($node['@type'] ?? '') !== 'Product' || empty($node['offers'])) {
-            continue;
-        }
+    /**
+     * Rank Math nests the Product under different parents depending on the page
+     * type, so walk the graph rather than assuming a top-level Product node.
+     */
+    $rewrite = function (array $node) use (&$rewrite, $slugs): array {
+        $is_product = ($node['@type'] ?? '') === 'Product'
+            || (is_array($node['@type'] ?? null) && in_array('Product', $node['@type'], true));
 
-        $url = (string) ($node['url'] ?? ($node['mainEntityOfPage']['@id'] ?? ''));
-        $matches = false;
-        foreach ($slugs as $slug) {
-            if ($slug !== '' && strpos($url, '/product/' . $slug) !== false) {
-                $matches = true;
-                break;
+        if ($is_product && !empty($node['offers'])) {
+            $haystack = (string) wp_json_encode($node);
+            foreach ($slugs as $slug) {
+                if ($slug !== '' && strpos($haystack, '/product/' . $slug) !== false) {
+                    $is_single = isset($node['offers']['@type']);
+                    $offers    = $is_single ? [$node['offers']] : $node['offers'];
+
+                    foreach ($offers as $offer_index => $offer) {
+                        if (is_array($offer)) {
+                            $offers[$offer_index]['availability'] = 'https://schema.org/Discontinued';
+                        }
+                    }
+
+                    $node['offers'] = $is_single ? $offers[0] : $offers;
+                    break;
+                }
             }
         }
 
-        if (!$matches) {
-            continue;
-        }
-
-        $is_single = isset($node['offers']['@type']);
-        $offers    = $is_single ? [$node['offers']] : $node['offers'];
-
-        foreach ($offers as $offer_index => $offer) {
-            if (is_array($offer)) {
-                $offers[$offer_index]['availability'] = 'https://schema.org/Discontinued';
+        foreach ($node as $key => $value) {
+            if (is_array($value)) {
+                $node[$key] = $rewrite($value);
             }
         }
 
-        $data['@graph'][$index]['offers'] = $is_single ? $offers[0] : $offers;
-    }
+        return $node;
+    };
 
-    return $data;
+    return $rewrite($data);
 }, 60);
