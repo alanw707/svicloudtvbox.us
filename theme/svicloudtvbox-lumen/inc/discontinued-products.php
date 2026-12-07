@@ -193,10 +193,5 @@ add_filter('rank_math/json_ld', function ($data) {
         return $node;
     };
 
-    $data = $rewrite($data);
-    if (function_exists('is_product') && is_product() && isset($_GET['svicld'])) {
-        $data['@graph'][] = ['@type' => 'Thing', 'name' => 'SVIC_DISCONT_FILTER_RAN'];
-    }
-
-    return $data;
+    return $rewrite($data);
 }, 999); // after every schema producer
