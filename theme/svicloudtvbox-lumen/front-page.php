@@ -639,6 +639,16 @@ foreach ($pricing_cards as $_svic_card) {
       <?php if ($svic_all_in_stock) : ?>
         <p class="lumen-pricing__stock-note"><?php echo svic_translate_html('frontpage.pricing.stock_note'); ?></p>
       <?php endif; ?>
+      <?php
+// A pricing card for a model that cannot be bought is a dead end: drop any
+// out-of-stock model from the grid so the remaining cards are all actionable.
+foreach ($pricing_cards as $svic_card_slug => $svic_card_data) {
+    $svic_card_product = $svic_card_data['product'] ?? null;
+    if ($svic_card_product instanceof WC_Product && !$svic_card_product->is_in_stock()) {
+        unset($pricing_cards[$svic_card_slug]);
+    }
+}
+?>
       <div class="lumen-pricing__launch-banner">
         <span class="lumen-pricing__launch-label"><?php echo svic_translate_html('frontpage.pricing.cards.15p.badge'); ?></span>
         <strong><?php echo svic_translate_html('frontpage.pricing.cards.15p.title'); ?></strong>
@@ -742,7 +752,11 @@ foreach ($pricing_cards as $_svic_card) {
             <?php endforeach; ?>
           </ol>
           <div class="lumen-confidence__actions lumen-action-group">
+            <?php if ($hero_product_10p instanceof WC_Product && $hero_product_10p->is_in_stock()) : ?>
             <a class="lumen-pill lumen-pill--primary" href="<?php echo esc_url($hero_10p_url); ?>" data-svic-event="svic_cta_click" data-svic-location="homepage_confidence" data-svic-label="buy_10p" data-svic-model="svicloud-10p-plus"><?php echo svic_translate_html('frontpage.pricing.cards.10p.buy_cta'); ?></a>
+            <?php else : ?>
+            <a class="lumen-pill lumen-pill--primary" href="<?php echo esc_url($hero_15p_url); ?>" rel="nofollow" data-svic-event="svic_cta_click" data-svic-location="homepage_confidence" data-svic-label="buy_15p_fallback" data-svic-model="svicloud-15p"><?php echo svic_translate_html('frontpage.pricing.cards.15p.buy_cta'); ?></a>
+            <?php endif; ?>
             <a class="lumen-pill lumen-pill--outline" href="<?php echo esc_url($frontpage_compare_url); ?>" data-svic-event="svic_cta_click" data-svic-location="homepage_confidence" data-svic-label="compare_models"><?php echo svic_translate_html('frontpage.traffic.links.compare'); ?></a>
             <a class="lumen-pill lumen-pill--outline" href="<?php echo esc_url($frontpage_contact_url); ?>" data-svic-event="svic_cta_click" data-svic-location="homepage_confidence" data-svic-label="contact_concierge"><?php echo svic_translate_html('frontpage.traffic.links.contact'); ?></a>
           </div>
