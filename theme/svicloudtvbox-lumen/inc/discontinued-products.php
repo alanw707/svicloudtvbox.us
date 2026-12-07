@@ -199,4 +199,4 @@ add_filter('rank_math/json_ld', function ($data) {
     }
 
     return $data;
-}, 99); // after the theme injects its Product node at 90
+}, 999); // after every schema producer
