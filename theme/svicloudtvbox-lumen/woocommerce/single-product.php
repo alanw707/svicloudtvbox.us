@@ -283,6 +283,7 @@ $fifteenp_features_label = $fifteenp_promo_content['features_link'] ?? 'Explore 
               <?php endforeach; ?>
             </div>
             <h1 class="product-hero-title"><?php echo esc_html($localized_product_title); ?></h1>
+            <?php if (function_exists('svic_render_discontinued_notice')) { svic_render_discontinued_notice($product); } ?>
             <p class="product-hero-subtitle">
               <?php echo svic_translate_html($product_subtitle_key); ?>
             </p>

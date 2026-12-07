@@ -53,12 +53,16 @@ if (!function_exists('svic_discontinued_successor_url')) {
 /**
  * Replacement notice at the top of the discontinued product summary.
  */
-add_action('woocommerce_single_product_summary', function (): void {
-    global $product;
-
-    if (!svic_product_is_discontinued($product)) {
-        return;
-    }
+if (!function_exists('svic_render_discontinued_notice')) {
+    /**
+     * Replacement notice for a discontinued product. Called from the product
+     * template directly (this theme renders its own summary) and from the
+     * WooCommerce summary hook for good measure.
+     */
+    function svic_render_discontinued_notice($product): void {
+        if (!svic_product_is_discontinued($product)) {
+            return;
+        }
 
     $is_zh  = svic_discontinued_locale_is_chinese();
     $badge  = $is_zh ? '已停產' : 'Discontinued';
@@ -75,6 +79,13 @@ add_action('woocommerce_single_product_summary', function (): void {
         <a class="lumen-pill lumen-pill--primary svic-discontinued-notice__cta" href="<?php echo esc_url(svic_discontinued_successor_url()); ?>" rel="nofollow"><?php echo esc_html($cta); ?></a>
     </aside>
     <?php
+    }
+}
+
+add_action('woocommerce_single_product_summary', function (): void {
+    global $product;
+
+    svic_render_discontinued_notice($product);
 }, 4);
 
 /**
@@ -130,4 +141,51 @@ add_filter('rank_math/frontend/description', function ($description) {
     return svic_discontinued_locale_is_chinese()
         ? 'SVICLOUD 10P+ 已停產。保留完整規格與常見問題，現行機型為 SVICLOUD 15P，美國現貨出貨並享一年保固。'
         : 'The SVICLOUD 10P+ is discontinued. Full specs and FAQs remain for reference; the current model is the SVICLOUD 15P, shipped from the U.S. with a one-year warranty.';
-}, 20);
+}, 99);
+
+/**
+ * Rank Math owns the Product rich result on this site, so its offer payload must
+ * say Discontinued too — otherwise the page contradicts its own structured data.
+ */
+add_filter('rank_math/json_ld', function ($data) {
+    if (!is_array($data) || empty($data['@graph']) || !is_array($data['@graph'])) {
+        return $data;
+    }
+
+    $slugs = svic_discontinued_product_slugs();
+    if ($slugs === []) {
+        return $data;
+    }
+
+    foreach ($data['@graph'] as $index => $node) {
+        if (!is_array($node) || ($node['@type'] ?? '') !== 'Product' || empty($node['offers'])) {
+            continue;
+        }
+
+        $url = (string) ($node['url'] ?? ($node['mainEntityOfPage']['@id'] ?? ''));
+        $matches = false;
+        foreach ($slugs as $slug) {
+            if ($slug !== '' && strpos($url, '/product/' . $slug) !== false) {
+                $matches = true;
+                break;
+            }
+        }
+
+        if (!$matches) {
+            continue;
+        }
+
+        $is_single = isset($node['offers']['@type']);
+        $offers    = $is_single ? [$node['offers']] : $node['offers'];
+
+        foreach ($offers as $offer_index => $offer) {
+            if (is_array($offer)) {
+                $offers[$offer_index]['availability'] = 'https://schema.org/Discontinued';
+            }
+        }
+
+        $data['@graph'][$index]['offers'] = $is_single ? $offers[0] : $offers;
+    }
+
+    return $data;
+}, 60);
