@@ -193,5 +193,10 @@ add_filter('rank_math/json_ld', function ($data) {
         return $node;
     };
 
-    return $rewrite($data);
+    $data = $rewrite($data);
+    if (function_exists('is_product') && is_product() && isset($_GET['svicld'])) {
+        $data['@graph'][] = ['@type' => 'Thing', 'name' => 'SVIC_DISCONT_FILTER_RAN'];
+    }
+
+    return $data;
 }, 99); // after the theme injects its Product node at 90
