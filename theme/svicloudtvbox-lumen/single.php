@@ -124,8 +124,8 @@ get_header();
               <?php echo svic_translate_html('compare.final_cta.cta_15p'); ?>
             </a>
             <?php else : ?>
-            <a class="btn btn-primary" href="<?php echo esc_url(svic_url_with_lang($cta_product_10p_url)); ?>">
-              <?php echo svic_translate_html('compare.final_cta.cta_10p'); ?>
+            <a class="btn btn-primary" href="<?php echo esc_url(svic_url_with_lang($cta_product_15p_url)); ?>">
+              <?php echo svic_translate_html('compare.final_cta.cta_15p'); ?>
             </a>
             <a class="btn btn-outline" href="<?php echo esc_url(svic_url_with_lang($cta_product_10s_url)); ?>">
               <?php echo svic_translate_html('compare.final_cta.cta_10s'); ?>

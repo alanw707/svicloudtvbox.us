@@ -1243,3 +1243,30 @@
     height: 48px;
   }
 }
+
+/* Discontinued model notice on the product summary. */
+.svic-discontinued-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 3px solid #e0a33a;
+  border-radius: 12px;
+  background: rgba(224, 163, 58, 0.08);
+}
+.svic-discontinued-notice__badge {
+  align-self: flex-start;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #e0a33a;
+  color: #1a1a1a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.svic-discontinued-notice__title { font-size: 1rem; line-height: 1.35; }
+.svic-discontinued-notice__copy { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+.svic-discontinued-notice__cta { align-self: flex-start; margin-top: 0.35rem; min-height: 44px; }

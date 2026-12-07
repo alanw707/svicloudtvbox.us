@@ -19,7 +19,7 @@ $support_form_url = svic_url_with_lang(home_url('/support/'));
 $faq_url          = svic_url_with_lang(home_url('/faq/'));
 $guides_url       = svic_url_with_lang(home_url('/guides-setup/'));
 $compare_url      = svic_url_with_lang(home_url('/compare/'));
-$pdp_url          = svic_url_with_lang(home_url('/product/svicloud-10p-plus/'));
+$pdp_url          = svic_url_with_lang(home_url('/product/svicloud-15p/'));
 
 $hero_primary_href   = $phone_href ?: $email_href;
 $hero_secondary_href = $support_form_url;

@@ -295,8 +295,8 @@ if (!empty($compare_hero_10s_background['url'])) {
           </p>
 
           <div class="compare-hero__actions lumen-action-group" role="group" aria-label="<?php echo svic_translate_attr('compare.aria.hero_actions'); ?>">
-            <a class="lumen-pill lumen-pill--primary compare-hero__action" href="<?php echo esc_url($hero_10p_url); ?>" data-svic-event="svic_cta_click" data-svic-location="compare_hero" data-svic-label="buy_10p" data-svic-model="svicloud-10p-plus">
-              <?php echo svic_translate_html('compare.products.10p.cta'); ?>
+            <a class="lumen-pill lumen-pill--primary compare-hero__action" href="<?php echo esc_url($hero_15p_url); ?>" data-svic-event="svic_cta_click" data-svic-location="compare_hero" data-svic-label="buy_15p" data-svic-model="svicloud-15p">
+              <?php echo svic_translate_html('compare.products.15p.cta'); ?>
             </a>
             <a class="lumen-pill lumen-pill--ghost compare-hero__action" href="<?php echo esc_url($hero_10s_url); ?>" data-svic-event="svic_cta_click" data-svic-location="compare_hero" data-svic-label="buy_10s" data-svic-model="svicloud-10s">
               <?php echo svic_translate_html('compare.products.10s.cta'); ?>

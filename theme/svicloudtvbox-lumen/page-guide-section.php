@@ -267,7 +267,7 @@ $render_inline_cro_cta = static function () use ($product_15p_url, $product_10p_
       <p class="guides-inline-cta__copy"><?php echo svic_translate_html('compare.final_cta.copy'); ?></p>
       <div class="guides-inline-cta__actions lumen-action-group">
         <a class="lumen-pill lumen-pill--ghost" href="<?php echo esc_url($product_15p_url); ?>" data-svic-event="svic_cta_click" data-svic-location="guide_upgrade" data-svic-model="svicloud-15p">SVICLOUD 15P</a>
-        <a class="lumen-pill lumen-pill--primary" href="<?php echo esc_url($product_10p_url); ?>"><?php echo svic_translate_html('compare.final_cta.cta_10p'); ?></a>
+        <a class="lumen-pill lumen-pill--primary" href="<?php echo esc_url($product_15p_url); ?>"><?php echo svic_translate_html('compare.final_cta.cta_15p'); ?></a>
         <a class="lumen-pill lumen-pill--ghost" href="<?php echo esc_url($product_10s_url); ?>"><?php echo svic_translate_html('compare.final_cta.cta_10s'); ?></a>
         <a class="lumen-pill lumen-pill--outline" href="<?php echo esc_url($compare_url); ?>"><?php echo svic_translate_html('product.traffic.links.compare'); ?></a>
         <a class="lumen-pill lumen-pill--outline" href="<?php echo esc_url($contact_url); ?>"><?php echo svic_translate_html('product.traffic.links.contact'); ?></a>
@@ -534,7 +534,7 @@ $render_inline_cro_cta = static function () use ($product_15p_url, $product_10p_
         <h2 class="guides-support__title"><?php echo svic_translate_html('compare.final_cta.title'); ?></h2>
         <p class="guides-support__copy"><?php echo svic_translate_html('compare.final_cta.copy'); ?></p>
         <div class="guides-support__actions lumen-action-group">
-          <a class="lumen-pill lumen-pill--primary" href="<?php echo esc_url($product_10p_url); ?>"><?php echo svic_translate_html('compare.final_cta.cta_10p'); ?></a>
+          <a class="lumen-pill lumen-pill--primary" href="<?php echo esc_url($product_15p_url); ?>"><?php echo svic_translate_html('compare.final_cta.cta_15p'); ?></a>
           <a class="lumen-pill lumen-pill--ghost" href="<?php echo esc_url($product_10s_url); ?>"><?php echo svic_translate_html('compare.final_cta.cta_10s'); ?></a>
           <a class="lumen-pill lumen-pill--outline" href="<?php echo esc_url($compare_url); ?>"><?php echo svic_translate_html('product.traffic.links.compare'); ?></a>
           <a class="lumen-pill lumen-pill--outline" href="<?php echo esc_url($contact_url); ?>"><?php echo svic_translate_html('product.traffic.links.contact'); ?></a>
