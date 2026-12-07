@@ -460,7 +460,9 @@ if (!$blog_posts_query instanceof WP_Query) {
         </ul>
         <div class="hero-dashboard__cta">
           <a class="hero-dashboard__button hero-dashboard__button--primary" href="<?php echo esc_url($hero_15p_url); ?>" data-svic-event="svic_cta_click" data-svic-location="homepage_hero" data-svic-label="15p_primary" data-svic-model="svicloud-15p"><?php echo svic_translate_html('frontpage.hero.cta.primary'); ?></a>
+          <?php if ($hero_product_10p instanceof WC_Product && $hero_product_10p->is_in_stock()) : ?>
           <a class="hero-dashboard__button hero-dashboard__button--ghost" href="<?php echo esc_url($hero_10p_url); ?>" data-svic-event="svic_cta_click" data-svic-location="homepage_hero" data-svic-label="10p_secondary" data-svic-model="svicloud-10p-plus"><?php echo svic_translate_html('frontpage.hero.cta.tenp'); ?></a>
+          <?php endif; ?>
         </div>
       </div>
       <div class="hero-dashboard__visual">
