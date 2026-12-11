@@ -7875,9 +7875,47 @@ add_filter('woocommerce_email_from_name', function ($name) {
     return 'SVICLOUD TV Box';
 });
 
+/**
+ * The sender must be a mailbox that actually exists. `orders@` was hard-coded
+ * here but was never provisioned on the mail host, so every Reply to an order
+ * email bounced with 550 User unknown — customers cancelling an order never
+ * reached us. support@ is provisioned, monitored and allowlisted.
+ */
 add_filter('woocommerce_email_from_address', function ($email) {
-    return 'orders@svicloudtvbox.us';
+    return 'support@svicloudtvbox.us';
 });
+
+add_filter('woocommerce_email_headers', function ($headers, $email_id = '', $order = null, $email = null) {
+    // Admin notices already get their own Reply-To handling below.
+    if (in_array((string) $email_id, ['new_order', 'cancelled_order', 'failed_order'], true)) {
+        return $headers;
+    }
+
+    $store_reply = 'SVICLOUD TV Box <support@svicloudtvbox.us>';
+
+    if (is_array($headers)) {
+        foreach (array_keys($headers) as $key) {
+            if (stripos((string) $key, 'reply-to') === 0) {
+                unset($headers[$key]);
+            }
+        }
+        $headers['Reply-To'] = $store_reply;
+
+        return $headers;
+    }
+
+    if (is_string($headers) && $headers !== '') {
+        $lines = preg_split('/\r?\n/', $headers) ?: [];
+        $lines = array_filter($lines, static function ($line) {
+            return stripos(trim((string) $line), 'reply-to:') !== 0;
+        });
+        $lines[] = 'Reply-To: ' . $store_reply;
+
+        return implode("\r\n", $lines);
+    }
+
+    return 'Reply-To: ' . $store_reply;
+}, 15, 4);
 
 if (!function_exists('svic_customer_setup_email_copy')) {
     /**
