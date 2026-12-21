@@ -1573,11 +1573,11 @@ return [
         'svicloud-15p' => [
             'title' => '小雲電視盒 15P',
             'meta' => [
-                'title'       => '小雲電視盒 15P 美國現貨｜SVICLOUD 15P US{15p_price}',
-                'description' => '小雲電視盒 15P / 小雲盒子 15P 美國現貨供應，SVICLOUD 15P 現售 US{15p_price}（原價 US{15p_regular}）。Android 14、Wi-Fi 6、藍牙 5.4，內華達出貨，中英客服。',
+                'title'       => '小雲電視盒 15P（2026 最新機型）美國現貨｜SVICLOUD 15P US{15p_price}',
+                'description' => '2026 最新機型。小雲電視盒 15P / 小雲盒子 15P 美國現貨供應，SVICLOUD 15P 現售 US{15p_price}（原價 US{15p_regular}）。Android 14、Wi-Fi 6、藍牙 5.4，內華達出貨，中英客服。',
                 'image_alt'   => '小雲盒子 15P 電視盒正面',
             ],
-            'short_description' => '美國現貨供應，搭載 Android 14、Wi-Fi 6、藍牙 5.4，並支援下載手機 App。',
+            'short_description' => '2026 最新機型，美國現貨供應，搭載 Android 14、Wi-Fi 6、藍牙 5.4，並支援下載手機 App。',
             'description' => '<p>全新小雲電視盒 15P（小雲盒子 15P / SVICLOUD 15P）現由美國供應，搭載 Android 14 與 Amlogic S905Y5 四核心 ARM Cortex-A55 處理器。</p><h2>小雲電視盒 15P 美國現貨：價格、出貨與保固</h2><ul><li>現售 US{15p_price}（原價 US{15p_regular}），商品頁顯示現貨供應。</li><li>由內華達州出貨，結帳後提供可追蹤物流資訊。</li><li>提供中英雙語客服，首次安裝、Wi-Fi 與遙控器設定皆可協助。</li><li>依全站政策享 1 年美國硬體保固與 14 天退換貨。</li></ul><h2>核心規格</h2><ul><li>4 GB DDR3 記憶體與 64 GB eMMC 儲存空間。</li><li>2.4/5 GHz 雙頻 Wi-Fi 6（2T2R）與藍牙 5.4。</li><li>HDR10+、HDR10 與 HLG 畫面處理。</li><li>支援 AV1、VP9、H.265/HEVC 與 H.264 硬體解碼；AV1、VP9、H.265/HEVC 最高支援 4K × 2K 60 fps。</li><li>HDMI 2.1、兩個 USB 2.0、RJ45 有線網路、光纖音訊與 Type-C 5V/2A 電源。</li></ul><h2>盒內配件</h2><p>禮盒、AC 變壓器、HDMI 線、藍牙語音飛鼠遙控器與使用手冊。</p>',
             'footer' => [
                 'tagline' => '小雲盒子 15P 產品資訊',
@@ -1612,7 +1612,7 @@ return [
                 ],
             ],
             'prelaunch' => [
-                'subtitle' => '小雲電視盒 15P 美國現貨供應，搭載 Android 14、Amlogic S905Y5、Wi-Fi 6、藍牙 5.4 與 4K HDR。',
+                'subtitle' => '2026 最新機型小雲電視盒 15P 美國現貨供應，搭載 Android 14、Amlogic S905Y5、Wi-Fi 6、藍牙 5.4 與 4K HDR。',
                 'detail'   => '特價 US{15p_price} · 原價 US{15p_regular} · 內華達州出貨 · 中英客服',
                 'image_placeholder' => '小雲 15P 電視盒正面',
                 'badges' => [

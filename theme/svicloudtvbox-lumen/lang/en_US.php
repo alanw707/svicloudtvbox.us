@@ -1456,11 +1456,11 @@ return [
         'svicloud-15p' => [
             'title' => 'SVICLOUD 15P TV Box',
             'meta' => [
-                'title'       => 'SVICLOUD 15P In Stock | {15p_price} 小雲盒子 TV Box',
-                'description' => 'SVICLOUD 15P / 小雲盒子 15P TV box is in stock now for {15p_price} (regular {15p_regular}): Android 14, Amlogic S905Y5, Wi-Fi 6, Bluetooth 5.4, and 4K HDR.',
+                'title'       => 'SVICLOUD 15P (Latest 2026 Model) In Stock | {15p_price} 小雲盒子 TV Box',
+                'description' => 'The latest SVICLOUD model — 15P / 小雲盒子 15P in stock now for {15p_price} (regular {15p_regular}): Android 14, Amlogic S905Y5, Wi-Fi 6, Bluetooth 5.4, and 4K HDR.',
                 'image_alt'   => 'SVICLOUD 15P TV box front view with Bluetooth voice remote',
             ],
-            'short_description' => 'Everything in 10P+, plus support for downloading mobile apps.',
+            'short_description' => 'The latest SVICLOUD model — everything in 10P+, plus support for downloading mobile apps.',
             'description' => '<p>The SVICLOUD 15P TV Box runs Android 14 on an Amlogic S905Y5 quad-core ARM Cortex-A55 processor.</p><h2>Core specifications</h2><ul><li>4 GB DDR3 memory and 64 GB eMMC storage.</li><li>Dual-band 2.4/5 GHz Wi-Fi 6 with 2T2R and Bluetooth 5.4.</li><li>HDR10+, HDR10, and HLG picture processing.</li><li>AV1, VP9, H.265/HEVC, and H.264 hardware decoding, with AV1, VP9, and H.265/HEVC support up to 4K × 2K at 60 fps.</li><li>HDMI 2.1, two USB 2.0 ports, RJ45 Ethernet, optical audio, and Type-C 5V/2A power.</li></ul><h2>In the box</h2><p>Gift box, AC adapter, HDMI cable, Bluetooth voice air-mouse remote, and user manual.</p><p><strong>In stock now for {15p_price} (regular {15p_regular}).</strong></p>',
             'footer' => [
                 'tagline' => 'SVICLOUD 15P product information',
@@ -1495,7 +1495,7 @@ return [
                 ],
             ],
             'prelaunch' => [
-                'subtitle' => 'In stock now with Android 14, Amlogic S905Y5, Wi-Fi 6, Bluetooth 5.4, and 4K HDR.',
+                'subtitle' => 'The latest SVICLOUD model — in stock now with Android 14, Amlogic S905Y5, Wi-Fi 6, Bluetooth 5.4, and 4K HDR.',
                 'detail'   => '{15p_price} sale · {15p_regular} regular · In stock now',
                 'image_placeholder' => 'SVICLOUD 15P TV box front view with Bluetooth voice remote',
                 'badges' => [
