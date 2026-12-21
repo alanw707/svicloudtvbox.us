@@ -1354,11 +1354,11 @@ $overrides = [
         'svicloud-15p' => [
             'title' => '小云电视盒 15P',
             'meta' => [
-                'title'       => '小云电视盒 15P 美国现货｜SVICLOUD 15P US{15p_price}',
-                'description' => '小云电视盒 15P / 小云盒子 15P 美国现货供应，SVICLOUD 15P 现售 US{15p_price}（原价 US{15p_regular}）。Android 14、Wi-Fi 6、蓝牙 5.4，内华达发货，中英客服。',
+                'title'       => '小云电视盒 15P（2026 最新机型）美国现货｜SVICLOUD 15P US{15p_price}',
+                'description' => '2026 最新机型。小云电视盒 15P / 小云盒子 15P 美国现货供应，SVICLOUD 15P 现售 US{15p_price}（原价 US{15p_regular}）。Android 14、Wi-Fi 6、蓝牙 5.4，内华达发货，中英客服。',
                 'image_alt'   => '小云盒子 15P 电视盒正面',
             ],
-            'short_description' => '美国现货供应，搭载 Android 14、Wi-Fi 6、蓝牙 5.4，并支持下载手机 App。',
+            'short_description' => '2026 最新机型，美国现货供应，搭载 Android 14、Wi-Fi 6、蓝牙 5.4，并支持下载手机 App。',
             'description' => '<p>全新小云电视盒 15P（小云盒子 15P / SVICLOUD 15P）现由美国供应，搭载 Android 14 与 Amlogic S905Y5 四核心 ARM Cortex-A55 处理器。</p><h2>小云电视盒 15P 美国现货：价格、发货与保修</h2><ul><li>现售 US{15p_price}（原价 US{15p_regular}），商品页显示现货供应。</li><li>由内华达州发货，结账后提供可追踪物流信息。</li><li>提供中英双语客服，首次安装、Wi-Fi 与遥控器设置都可协助。</li><li>依全站政策享 1 年美国硬件保修与 14 天退换货。</li></ul><h2>核心规格</h2><ul><li>4 GB DDR3 内存与 64 GB eMMC 存储空间。</li><li>2.4/5 GHz 双频 Wi-Fi 6（2T2R）与蓝牙 5.4。</li><li>HDR10+、HDR10 与 HLG 画面处理。</li><li>支持 AV1、VP9、H.265/HEVC 与 H.264 硬件解码；AV1、VP9、H.265/HEVC 最高支持 4K × 2K 60 fps。</li><li>HDMI 2.1、两个 USB 2.0、RJ45 有线网络、光纤音频与 Type-C 5V/2A 电源。</li></ul><h2>盒内配件</h2><p>礼盒、AC 适配器、HDMI 线、蓝牙语音飞鼠遥控器与用户手册。</p>',
             'footer' => [
                 'tagline' => '小云盒子 15P 产品信息',
@@ -1393,7 +1393,7 @@ $overrides = [
                 ],
             ],
             'prelaunch' => [
-                'subtitle' => '小云电视盒 15P 美国现货供应，搭载 Android 14、Amlogic S905Y5、Wi-Fi 6、蓝牙 5.4 与 4K HDR。',
+                'subtitle' => '2026 最新机型小云电视盒 15P 美国现货供应，搭载 Android 14、Amlogic S905Y5、Wi-Fi 6、蓝牙 5.4 与 4K HDR。',
                 'detail'   => '特价 US{15p_price} · 原价 US{15p_regular} · 内华达州发货 · 中英客服',
                 'image_placeholder' => '小云 15P 电视盒正面',
                 'badges' => [
