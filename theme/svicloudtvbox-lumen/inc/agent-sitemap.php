@@ -51,6 +51,33 @@ if (!function_exists('svic_agent_friendly_sitemap_lastmod')) {
     }
 }
 
+if (!function_exists('svic_agent_sitemap_lastmod_for_path')) {
+    /**
+     * Per-URL lastmod. Generated agent resources track the deploy; real pages
+     * and posts report their own modified time, because stamping every URL with
+     * "today" on each deploy teaches crawlers to ignore the signal entirely.
+     */
+    function svic_agent_sitemap_lastmod_for_path(string $url_path): string {
+        $is_generated = strpos($url_path, '/llms') === 0 || strpos($url_path, '/agent/') === 0;
+
+        if (!$is_generated && function_exists('url_to_postid')) {
+            $relative = preg_replace('#^/(zh|zh-cn|zh-tw)/#', '/', $url_path);
+            $post_id  = url_to_postid(home_url($relative));
+            if (!$post_id) {
+                $post_id = url_to_postid(home_url($url_path));
+            }
+            if ($post_id) {
+                $modified = get_post_modified_time('c', true, $post_id);
+                if (is_string($modified) && $modified !== '') {
+                    return $modified;
+                }
+            }
+        }
+
+        return svic_agent_friendly_sitemap_lastmod();
+    }
+}
+
 if (!function_exists('svic_output_agent_friendly_sitemap')) {
     function svic_output_agent_friendly_sitemap(): void {
         $path = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
@@ -63,11 +90,10 @@ if (!function_exists('svic_output_agent_friendly_sitemap')) {
         header('Content-Type: application/xml; charset=utf-8');
         echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-        $lastmod = svic_agent_friendly_sitemap_lastmod();
         foreach (svic_agent_friendly_sitemap_paths() as $url_path) {
             echo "  <url>\n";
             echo '    <loc>' . esc_url(home_url($url_path)) . "</loc>\n";
-            echo '    <lastmod>' . esc_html($lastmod) . "</lastmod>\n";
+            echo '    <lastmod>' . esc_html(svic_agent_sitemap_lastmod_for_path($url_path)) . "</lastmod>\n";
             echo "  </url>\n";
         }
         echo '</urlset>' . "\n";

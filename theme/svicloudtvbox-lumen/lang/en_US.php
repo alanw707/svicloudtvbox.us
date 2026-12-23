@@ -1959,7 +1959,7 @@ return [
         'hero' => [
             'badge'            => 'Setup & support hub',
             'title'            => 'SVICLOUD TV Box Guides',
-            'lead'             => 'Step-by-step installation checklists and troubleshooting in English & 中文.',
+            'lead'             => 'Start here: connect power and HDMI, pick the right TV input, join Wi-Fi or Ethernet, then pair the remote. This hub collects every setup checklist and troubleshooting guide in English and 中文 — most problems clear within the first three checks.',
             'callouts_headline' => 'Inside this hub',
             'pill_headline'    => 'Step-by-step help for every SVICLOUD',
             'pill_copy'        => 'Follow the checklist, configure key settings, and troubleshoot in English & 中文 whenever you need it.',
@@ -2018,7 +2018,7 @@ return [
         'setup' => [
             'badge' => 'Setup checklist',
             'title' => '7 steps to install your SviCloud TV Box',
-            'lead'  => 'Walk through each step and keep the remote nearby. Use the voice pairing step if you own a 10P+.',
+            'lead'  => 'Most setups finish in about ten minutes: power, HDMI, Wi-Fi, then remote pairing. Work through the steps in order, and switch to troubleshooting if the box stays on the logo or shows no signal.',
             'steps' => [
                 'connect' => [
                     'title' => 'Connect hardware',
