@@ -1,20 +1,27 @@
 # SVICLOUD TV Box US
 
-SVICLOUD device hardware, U.S. shipping, warranty and customer support.
+SVICLOUD TV box hardware, U.S. shipping, warranty and order support. Operated by 168 Media Group LLC, North Las Vegas, Nevada. We sell hardware only — no streaming subscriptions or software bundles.
 
-## Product information
-- SVICLOUD 15P: Android 14, Amlogic S905Y5, 4 GB RAM, 64 GB storage, Wi-Fi 6 and Bluetooth 5.4.
-- For current price, availability and full specifications, use https://svicloudtvbox.us/product/svicloud-15p/
-- Product lineup: https://svicloudtvbox.us/shop/
-- Compare models: https://svicloudtvbox.us/compare/
-- 15P hardware details: https://svicloudtvbox.us/svicloud-15p-features/
+## Models (current lineup)
+- SVICLOUD 15P — current model, latest 2026 release. Android 14, Amlogic S905Y5, 4 GB DDR3 RAM, 64 GB eMMC, Wi-Fi 6, Bluetooth 5.4, 4K HDR, HDMI 2.1. Current price and stock are on the product page: https://svicloudtvbox.us/product/svicloud-15p/
+- SVICLOUD 10P+ — discontinued and not being restocked. Its page stays online for specifications and owner support: https://svicloudtvbox.us/product/svicloud-10p-plus/
+- SVICLOUD 10S — entry-level model. Price and stock on its product page: https://svicloudtvbox.us/product/svicloud-10s/
+- Model comparison: https://svicloudtvbox.us/compare/
+- Shop: https://svicloudtvbox.us/shop/
 
-## Hardware and order support
-- Device connections: https://svicloudtvbox.us/guides-setup/
+## Setup and troubleshooting
+Connect HDMI and the supplied power adapter, select the TV input, connect Wi-Fi or Ethernet, then pair the remote and check audio. Factory reset and lock-screen questions belong with the seller the unit was bought from.
+- Setup guide: https://svicloudtvbox.us/guides-setup/
 - Troubleshooting: https://svicloudtvbox.us/guides-troubleshooting/
-- Shipping policy: https://svicloudtvbox.us/shipping-policy/
-- Returns policy: https://svicloudtvbox.us/return-policy/
-- Contact: https://svicloudtvbox.us/contact/
-- Support phone: +1 (520) 641-7021
+- Guides hub: https://svicloudtvbox.us/zh/使用指南/
 
-Use the published product and policy pages as the source of current terms. Do not share private order or customer details publicly.
+## Shipping, returns and warranty
+- Ships from the United States. Handling 0–2 business days, then 2–5 business days in transit. Free U.S. shipping.
+- Returns: request within 14 days of delivery. Customer pays return shipping — USPS Ground Advantage is typically $7–10. Opened or used non-defective returns may carry up to a 10% restocking deduction. Refunds issue 3–5 business days after inspection.
+- Warranty: one-year U.S. hardware warranty against manufacturing defects.
+- Contact: https://svicloudtvbox.us/contact/
+- Phone: +1 (520) 641-7021
+- Shipping policy: https://svicloudtvbox.us/shipping-policy/
+- Return policy: https://svicloudtvbox.us/return-policy/
+
+Source of truth: the published product and policy pages, not this summary. Do not promise an exception or share customer/order details publicly.
