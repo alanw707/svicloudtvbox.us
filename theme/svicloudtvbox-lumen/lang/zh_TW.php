@@ -53,6 +53,15 @@ return [
             'coupon_not_active' => '此 15P 優惠適用於 2026 年 10 月 11 日至 18 日（美西時間）。',
             'coupon_not_eligible' => '此優惠碼僅適用於 SVICLOUD 15P。',
         ],
+        'new_year' => [
+            'aria_label' => '新年優惠',
+            'eyebrow' => '新年優惠 · 1 月 4 日截止',
+            'offer_all' => 'SVICLOUD 電視盒與遙控器 95 折',
+            'code_label' => '結帳時輸入優惠碼 {{code}}',
+            'cta' => '前往選購',
+            'coupon_not_active' => 'NEWYEAR5 優惠適用於 2026 年 12 月 31 日至 2027 年 1 月 4 日（美西時間）。',
+            'coupon_not_eligible' => '此優惠碼僅適用於 SVICLOUD 15P、10S 與 10P+ 遙控器。',
+        ],
         'black_november' => [
             'aria_label' => 'Black November 優惠碼',
             'eyebrow' => 'Black November · 11 月 30 日截止',

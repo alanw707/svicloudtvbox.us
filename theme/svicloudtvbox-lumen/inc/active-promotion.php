@@ -18,23 +18,23 @@ if (!defined('SVIC_PROMOTION_ENABLED')) {
 }
 
 if (!defined('SVIC_PROMOTION_KEY')) {
-    define('SVIC_PROMOTION_KEY', 'black_november');
+    define('SVIC_PROMOTION_KEY', 'new_year');
 }
 
 if (!defined('SVIC_PROMOTION_CODE')) {
-    define('SVIC_PROMOTION_CODE', 'blacknov');
+    define('SVIC_PROMOTION_CODE', 'NEWYEAR5');
 }
 
 if (!defined('SVIC_PROMOTION_START')) {
-    define('SVIC_PROMOTION_START', '2026-11-01 00:00:00');
+    define('SVIC_PROMOTION_START', '2026-12-31 00:00:00');
 }
 
 if (!defined('SVIC_PROMOTION_END')) {
     // Parsed in SVIC_PROMOTION_TIMEZONE (America/Los_Angeles), so this is
-    // 2026-11-30 23:59:59 Pacific — the same instant the BLACKNOV coupon expires.
+    // 2027-01-04 23:59:59 Pacific — the same instant the NEWYEAR5 coupon expires.
     // Do not convert it to UTC here: the window is read in Pacific, so a UTC
     // timestamp would run the bar until the following afternoon.
-    define('SVIC_PROMOTION_END', '2026-11-30 23:59:59');
+    define('SVIC_PROMOTION_END', '2027-01-04 23:59:59');
 }
 
 if (!defined('SVIC_PROMOTION_TIMEZONE')) {
@@ -46,15 +46,15 @@ if (!defined('SVIC_PROMOTION_RATE')) {
 }
 
 if (!defined('SVIC_PROMOTION_PRODUCT_IDS')) {
-    define('SVIC_PROMOTION_PRODUCT_IDS', [1204, 12, 14, 840]);
+    define('SVIC_PROMOTION_PRODUCT_IDS', [1204, 14, 840]);
 }
 
 if (!defined('SVIC_PROMOTION_DESCRIPTION')) {
-    define('SVIC_PROMOTION_DESCRIPTION', 'Black November: extra 5% off SVICLOUD 10P+, 10S, 15P and the 10P+ remote with code BLACKNOV; November 1–30, 2026 Pacific time.');
+    define('SVIC_PROMOTION_DESCRIPTION', 'New Year Sale: 5% off SVICLOUD 15P, 10S and the 10P+ remote with code NEWYEAR5; December 31, 2026 – January 4, 2027 Pacific time.');
 }
 
 if (!defined('SVIC_PROMOTION_SYNC_MARK')) {
-    define('SVIC_PROMOTION_SYNC_MARK', '20261101-blacknov-01');
+    define('SVIC_PROMOTION_SYNC_MARK', '20261231-newyear5-01');
 }
 
 if (!function_exists('svic_active_promotion_config')) {

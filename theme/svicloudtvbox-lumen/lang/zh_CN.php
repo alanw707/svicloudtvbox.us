@@ -124,6 +124,15 @@ $overrides = [
             'coupon_not_active' => '此 15P 优惠适用于 2026 年 10 月 11 日至 18 日（美西时间）。',
             'coupon_not_eligible' => '此优惠码仅适用于 SVICLOUD 15P。',
         ],
+        'new_year' => [
+            'aria_label' => '新年优惠',
+            'eyebrow' => '新年优惠 · 1 月 4 日截止',
+            'offer_all' => 'SVICLOUD 电视盒与遥控器 95 折',
+            'code_label' => '结账时输入优惠码 {{code}}',
+            'cta' => '前往选购',
+            'coupon_not_active' => 'NEWYEAR5 优惠适用于 2026 年 12 月 31 日至 2027 年 1 月 4 日（美西时间）。',
+            'coupon_not_eligible' => '此优惠码仅适用于 SVICLOUD 15P、10S 与 10P+ 遥控器。',
+        ],
         'black_november' => [
             'aria_label' => 'Black November 优惠码',
             'eyebrow' => 'Black November · 11 月 30 日截止',
