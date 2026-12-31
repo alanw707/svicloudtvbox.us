@@ -53,6 +53,15 @@ return [
             'coupon_not_active' => 'This 15P offer is valid October 11–18, 2026 (Pacific time).',
             'coupon_not_eligible' => 'This coupon applies to SVICLOUD 15P only.',
         ],
+        'new_year' => [
+            'aria_label' => 'New Year sale',
+            'eyebrow' => 'New Year Sale · Ends Jan 4',
+            'offer_all' => '5% off SVICLOUD TV boxes and remotes',
+            'code_label' => 'Use code {{code}} at checkout',
+            'cta' => 'Shop the sale',
+            'coupon_not_active' => 'NEWYEAR5 is valid December 31, 2026 – January 4, 2027 (Pacific time).',
+            'coupon_not_eligible' => 'NEWYEAR5 applies to SVICLOUD 15P, 10S and the 10P+ remote only.',
+        ],
         'black_november' => [
             'aria_label' => 'Black November coupon',
             'eyebrow' => 'Black November · Ends Nov 30',
